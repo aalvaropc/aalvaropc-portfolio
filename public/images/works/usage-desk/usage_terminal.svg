@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="usage-desk CLI terminal preview">
+  <rect width="960" height="600" fill="#090e1a" />
+  <g opacity="0.14" stroke="#3b82f6" stroke-width="1">
+    <path d="M0 120 H960 M0 240 H960 M0 360 H960 M0 480 H960" />
+    <path d="M160 0 V600 M320 0 V600 M480 0 V600 M640 0 V600 M800 0 V600" />
+  </g>
+  <rect x="64" y="56" width="832" height="488" rx="6" fill="#0e1628" stroke="#1e2d4a" stroke-width="1.5" />
+  <rect x="64" y="56" width="832" height="40" rx="6" fill="#111c32" />
+  <rect x="64" y="88" width="832" height="8" fill="#111c32" />
+  <line x1="64" y1="96" x2="896" y2="96" stroke="#1e2d4a" stroke-width="1" />
+  <circle cx="90" cy="76" r="5" fill="#334155" />
+  <circle cx="108" cy="76" r="5" fill="#334155" />
+  <circle cx="126" cy="76" r="5" fill="#3b82f6" />
+  <text x="150" y="81" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#94a3b8">usage-desk — Go CLI</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">
+    <text x="98" y="142" fill="#60a5fa">$ usage</text>
+    <text x="98" y="176" fill="#64748b" font-size="12">SUBSCRIPTION        STATUS        REMAINING      RESET         COMMAND</text>
+    <line x1="98" y1="188" x2="862" y2="188" stroke="#1e2d4a" stroke-width="1" />
+
+    <!-- Row 1: Claude -->
+    <text x="98" y="232" fill="#f1f5f9" font-weight="600">Claude</text>
+    <rect x="272" y="213" width="96" height="26" rx="3" fill="#132b57" stroke="#2563eb" stroke-width="1" />
+    <text x="288" y="231" fill="#60a5fa" font-size="12" font-weight="600">USE NOW</text>
+    <rect x="404" y="220" width="132" height="10" rx="2" fill="#1e293b" />
+    <rect x="404" y="220" width="94" height="10" rx="2" fill="#3b82f6" />
+    <text x="550" y="231" fill="#cbd5e1" font-size="12">left</text>
+    <text x="614" y="231" fill="#94a3b8" font-size="13">weekly</text>
+    <text x="720" y="231" fill="#94a3b8" font-size="13">claude</text>
+
+    <!-- Row 2: Codex -->
+    <text x="98" y="294" fill="#f1f5f9" font-weight="600">Codex</text>
+    <rect x="272" y="275" width="110" height="26" rx="3" fill="#111f36" stroke="#334155" stroke-width="1" />
+    <text x="284" y="293" fill="#94a3b8" font-size="12" font-weight="600">IN RESERVE</text>
+    <rect x="404" y="282" width="132" height="10" rx="2" fill="#1e293b" />
+    <rect x="404" y="282" width="112" height="10" rx="2" fill="#60a5fa" />
+    <text x="550" y="293" fill="#cbd5e1" font-size="12">left</text>
+    <text x="614" y="293" fill="#94a3b8" font-size="13">weekly</text>
+    <text x="720" y="293" fill="#94a3b8" font-size="13">codex</text>
+
+    <!-- Row 3: Antigravity -->
+    <text x="98" y="356" fill="#f1f5f9" font-weight="600">Antigravity</text>
+    <rect x="272" y="337" width="118" height="26" rx="3" fill="#111f36" stroke="#334155" stroke-width="1" />
+    <text x="282" y="355" fill="#93c5fd" font-size="12" font-weight="600">SPREAD USAGE</text>
+    <rect x="404" y="344" width="132" height="10" rx="2" fill="#1e293b" />
+    <rect x="404" y="344" width="58" height="10" rx="2" fill="#2563eb" />
+    <text x="550" y="355" fill="#cbd5e1" font-size="12">left</text>
+    <text x="614" y="355" fill="#94a3b8" font-size="13">weekly</text>
+    <text x="720" y="355" fill="#94a3b8" font-size="13">agy</text>
+
+    <line x1="98" y1="398" x2="862" y2="398" stroke="#1e2d4a" stroke-width="1" />
+
+    <text x="98" y="436" fill="#60a5fa" font-size="13">$ usage models · usage projects · usage trend · usage doctor</text>
+    <text x="98" y="468" fill="#64748b" font-size="12">Linux · macOS · Windows   |   --json   |   ES / EN   |   Background refresh</text>
+    <text x="98" y="502" fill="#475569" font-size="11">Illustrative CLI layout based on github.com/aalvaropc/usage-desk</text>
+  </g>
+</svg>

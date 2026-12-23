@@ -9,18 +9,20 @@ const Certificates = () => {
 
   return (
     <Layout title={t('certificates.title', 'Certificados')}>
-      <h1 className="mb-2 text-2xl font-semibold tracking-tight">
-        {t('certificates.title', 'Certificados')}
-      </h1>
-      <p className="mb-8 text-muted-foreground">
-        {t(
-          'certificates.subtitle',
-          'Certificaciones y credenciales que he obtenido.'
-        )}
-      </p>
+      <div className="mb-8 border-b border-border pb-5">
+        <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">
+          {t('certificates.title', 'Certificados')}
+        </h1>
+        <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
+          {t(
+            'certificates.subtitle',
+            'Certificaciones y credenciales técnicas verificables.'
+          )}
+        </p>
+      </div>
 
       {certificates.length > 0 ? (
-        <div className="flex flex-col gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {certificates.map((certificate, index) => (
             <Reveal key={certificate.id} delay={index * 0.05}>
               <CertificateCard
@@ -31,7 +33,7 @@ const Certificates = () => {
           ))}
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed border-border px-6 py-16 text-center text-sm text-muted-foreground">
+        <div className="rounded-lg border border-dashed border-border px-6 py-16 text-center text-sm text-muted-foreground">
           {t('certificates.empty', 'Pronto añadiré certificaciones aquí.')}
         </div>
       )}

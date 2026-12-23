@@ -4,6 +4,10 @@ const { HIDE_ALL_PROJECTS } = require('./lib/works-visibility')
 const nextConfig = {
   reactStrictMode: true,
   devIndicators: false,
+  images: {
+    dangerouslyAllowSVG: true,
+    contentDispositionType: 'attachment'
+  },
   async redirects() {
     // While all projects are hidden, send any direct /works/<id> visit back to
     // the /works "coming soon" page instead of exposing an old project.
@@ -31,7 +35,7 @@ const nextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           {
             key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=(self)'
+            value: 'camera=(), microphone=(), geolocation=()'
           },
           {
             key: 'Content-Security-Policy',
@@ -41,8 +45,8 @@ const nextConfig = {
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com",
               "img-src 'self' data: https:",
-              'frame-src https://www.youtube.com https://open.spotify.com',
-              "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://api.bigdatacloud.net"
+              'frame-src https://www.youtube.com',
+              "connect-src 'self'"
             ].join('; ')
           }
         ]

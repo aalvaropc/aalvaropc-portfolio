@@ -14,18 +14,9 @@ const customJestConfig = {
     'components/**/*.{js,jsx}',
     'pages/**/*.{js,jsx}',
     'lib/**/*.{js,jsx}',
+    'data/**/*.{js,jsx}',
     '!pages/_app.js',
     '!pages/_document.js',
-    '!pages/404.js',
-    '!pages/works/**',
-    '!pages/posts/**',
-    '!components/fractal-tree*.js',
-    '!components/pure-fractal-tree.js',
-    '!components/LoadingScreen.js',
-    '!lib/useLocaleDetection.js',
-    '!lib/useTranslations.js',
-    '!lib/usePostDetail.js',
-    '!lib/useWorkDetail.js',
     '!lib/i18nContext.js',
     '!**/*.d.ts'
   ],
@@ -40,12 +31,12 @@ const customJestConfig = {
   moduleNameMapper: {
     '^@/components/(.*)$': '<rootDir>/components/$1',
     '^@/pages/(.*)$': '<rootDir>/pages/$1',
-    '^@/lib/(.*)$': '<rootDir>/lib/$1'
+    '^@/lib/(.*)$': '<rootDir>/lib/$1',
+    '^@/data/(.*)$': '<rootDir>/data/$1'
   },
   transformIgnorePatterns: [
     'node_modules/(?!(lucide-react|geist|framer-motion)/)'
   ]
 }
 
-// createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
 module.exports = createJestConfig(customJestConfig)

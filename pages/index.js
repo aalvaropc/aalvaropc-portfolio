@@ -1,206 +1,190 @@
 import Link from 'next/link'
-import { ArrowUpRight, Mail } from 'lucide-react'
+import Image from 'next/image'
+import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
 import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi'
 import { useI18n } from '../lib/i18nContext'
+import { siteConfig } from '../data/site'
+import { profile, certificates } from '../data/profile'
+import { getVisibleProjects } from '../data/projects'
 import Reveal from '../components/reveal'
+import TechWave from '../components/tech-wave'
+import CopyEmailButton from '../components/copy-email-button'
+import { ProjectCard } from '../components/project-card'
 import { cn } from '@/lib/utils'
 
-const experience = [
-  {
-    period: '2026 — Presente',
-    position: 'Support Engineer',
-    company: 'Shinkansen',
-    active: true,
-    i18n: 0
-  },
-  {
-    period: '2025',
-    position: 'Backend Developer',
-    company: 'Guinea Mobile',
-    i18n: 1
-  },
-  {
-    period: '2024 — 2025',
-    position: 'Centers Junior',
-    company: 'NTT Data',
-    i18n: 2
-  },
-  {
-    period: '2023 — 2024',
-    position: 'Full-Stack Junior',
-    company: 'Proveedy',
-    i18n: 3
-  }
-]
+const socialIcons = {
+  github: FiGithub,
+  linkedin: FiLinkedin,
+  email: FiMail
+}
 
-const stack = [
-  { label: 'Languages', items: ['Go', 'Python', 'TypeScript', 'Elixir'] },
-  { label: 'Backend', items: ['FastAPI', 'RabbitMQ'] },
-  { label: 'Data', items: ['PostgreSQL', 'Redis'] },
-  { label: 'Cloud / DevOps', items: ['Docker', 'Terraform', 'GCP', 'AWS'] }
-]
-
-const socials = [
-  { href: 'https://github.com/aalvaropc', label: 'GitHub', Icon: FiGithub },
-  {
-    href: 'https://www.linkedin.com/in/aalvarop-pe/',
-    label: 'LinkedIn',
-    Icon: FiLinkedin
-  },
-  { href: 'mailto:aalvaropc@gmail.com', label: 'Email', Icon: FiMail }
-]
-
-function SectionLabel({ children }) {
-  return <h2 className="label-mono mb-5">{children}</h2>
+function SectionHeading({ title, href, linkLabel }) {
+  return (
+    <div className="mb-6 flex items-baseline justify-between gap-4">
+      <h2 className="text-lg font-medium tracking-tight text-foreground sm:text-xl">
+        {title}
+      </h2>
+      {href && linkLabel && (
+        <Link
+          href={href}
+          className="group inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm"
+        >
+          <span>{linkLabel}</span>
+          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      )}
+    </div>
+  )
 }
 
 const Page = () => {
-  const { t } = useI18n()
+  const { locale, t, pick } = useI18n()
+
+  const visibleProjects = getVisibleProjects()
+  const featuredProjects = visibleProjects.slice(0, 3)
+  const primaryCert = certificates[0]
 
   return (
     <div className="flex flex-col">
-      {/* Hero */}
-      <section className="pt-4">
-        <Reveal>
-          <span className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            {t('hero.available', 'Disponible para proyectos')}
-          </span>
-        </Reveal>
+      {/* Hero — compact & airy over full-bleed 3D Tech Blue wave field */}
+      <section className="relative pb-12 pt-8 sm:pb-16 sm:pt-12">
+        <TechWave className="pointer-events-none absolute left-1/2 -top-20 h-[440px] w-screen -translate-x-1/2 opacity-95 sm:h-[520px] [mask-image:linear-gradient(to_bottom,black_68%,transparent_100%)]" />
 
-        <Reveal delay={0.05}>
-          <h1 className="mt-8 text-4xl font-semibold tracking-tight sm:text-5xl">
-            {t('common.name', 'Alvaro Peña')}
-          </h1>
-        </Reveal>
+        <div className="relative z-10 max-w-2xl">
+          {profile.availability.active && (
+            <Reveal>
+              <p className="mb-5 inline-flex items-center gap-2 font-mono text-xs text-muted-foreground">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-55" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
+                </span>
+                <span>{pick(profile.availability.label)}</span>
+              </p>
+            </Reveal>
+          )}
 
-        <Reveal delay={0.1}>
-          <p className="mt-3 text-lg text-muted-foreground">
-            {t('hero.title', 'Software Engineer')}
-          </p>
-        </Reveal>
+          <Reveal delay={0.04}>
+            <h1 className="text-4xl font-medium leading-[1.05] tracking-[-0.035em] text-foreground sm:text-5xl">
+              {t('common.name', siteConfig.name)}
+            </h1>
+          </Reveal>
 
-        <Reveal delay={0.15}>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href="mailto:aalvaropc@gmail.com"
-              className="inline-flex items-center gap-1.5 rounded-md bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90"
-            >
-              {t('contactMe.cta', 'Contáctame')}
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-            <Link
-              href="/posts"
-              className="inline-flex items-center gap-1.5 rounded-md border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
-            >
-              {t('nav.posts', 'Publicaciones')}
-            </Link>
-            <div className="ml-1 flex items-center gap-1">
-              {socials.map(({ href, label, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith('mailto:') ? undefined : '_blank'}
-                  rel={
-                    href.startsWith('mailto:')
-                      ? undefined
-                      : 'noopener noreferrer'
-                  }
-                  aria-label={label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                >
-                  <Icon className="h-[18px] w-[18px]" />
-                </a>
-              ))}
+          <Reveal delay={0.08}>
+            <p className="mt-2.5 text-lg font-normal tracking-tight text-brand">
+              {pick(profile.role)}
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.12}>
+            <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-foreground/80">
+              {pick(profile.summary)}
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.16}>
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <Link
+                href="/works"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-brand px-4 py-2 text-sm font-medium text-brand-foreground transition-colors hover:bg-brand-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                {t('hero.viewProjects', 'Ver proyectos')}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="inline-flex items-center gap-1 text-sm font-medium text-foreground transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm"
+              >
+                {t('hero.contact', 'Contáctame')}
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+              <div className="flex items-center gap-0.5 sm:ml-1">
+                {siteConfig.socials.map(({ id, href, label }) => {
+                  const Icon = socialIcons[id]
+                  const isEmail = href.startsWith('mailto:')
+                  return (
+                    <a
+                      key={label}
+                      href={href}
+                      target={isEmail ? undefined : '_blank'}
+                      rel={isEmail ? undefined : 'noopener noreferrer'}
+                      aria-label={label}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                    >
+                      <Icon className="h-4 w-4" />
+                    </a>
+                  )
+                })}
+              </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </section>
 
-      {/* About */}
-      <section className="mt-24">
-        <Reveal>
-          <SectionLabel>{t('about.title', 'Sobre mí')}</SectionLabel>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <div className="space-y-4 text-[15px] leading-relaxed text-foreground/80">
-            <p>
-              {t(
-                'about.description1',
-                'Backend-focused Full Stack Developer especializado en diseñar arquitecturas escalables con Go, Python y Elixir. Experiencia construyendo servicios REST, sistemas en tiempo real y microservicios distribuidos.'
-              )}
-            </p>
-            <p>
-              {t(
-                'about.description2',
-                'Me gusta profundizar en los problemas, trabajar con buenos equipos y aportar a la comunidad tech local.'
-              )}
-            </p>
-          </div>
-        </Reveal>
-      </section>
+      {/* Featured Projects — sleek 3-col row, every project with real screenshot */}
+      {featuredProjects.length > 0 && (
+        <section className="mt-16">
+          <Reveal>
+            <SectionHeading
+              title={t('sections.featuredProjects', 'Proyectos destacados')}
+              href="/works"
+              linkLabel={`${t('works.viewAll', 'Ver todos')} (${visibleProjects.length})`}
+            />
+          </Reveal>
 
-      {/* Experience */}
-      <section className="mt-24">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {featuredProjects.map((project, idx) => (
+              <Reveal key={project.id} delay={idx * 0.04} className="flex">
+                <ProjectCard
+                  project={project}
+                  locale={locale}
+                  className="w-full"
+                />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Experience — slim hairline rows */}
+      <section className="mt-16">
         <Reveal>
-          <SectionLabel>{t('experience.title', 'Experiencia')}</SectionLabel>
+          <SectionHeading title={t('experience.title', 'Experiencia')} />
         </Reveal>
         <div className="flex flex-col">
-          {experience.map((job, i) => (
-            <Reveal key={job.company} delay={i * 0.04}>
+          {profile.experience.map((job, i) => (
+            <Reveal key={job.id} delay={i * 0.03}>
               <div
                 className={cn(
-                  'group grid grid-cols-[7rem_1fr] gap-x-4 border-t border-border py-5 sm:grid-cols-[9rem_1fr]',
-                  i === experience.length - 1 && 'border-b'
+                  'grid grid-cols-1 gap-y-1 border-t border-border py-4 sm:grid-cols-[11rem_1fr] sm:gap-x-6',
+                  i === profile.experience.length - 1 && 'border-b'
                 )}
               >
-                <div className="pt-0.5 font-mono text-xs text-muted-foreground">
-                  {t(`experience.jobs.${job.i18n}.period`, job.period)}
+                <div className="font-mono text-xs tabular-nums text-muted-foreground sm:pt-0.5">
+                  {pick(job.period)}
                 </div>
-                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                  <span className="font-medium text-foreground">
-                    {t(`experience.jobs.${job.i18n}.position`, job.position)}
-                  </span>
-                  <span className="text-muted-foreground">·</span>
-                  <span className="text-muted-foreground">
-                    {t(`experience.jobs.${job.i18n}.company`, job.company)}
-                  </span>
-                  {job.active && (
-                    <span className="ml-1 inline-flex items-center rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                      {t('experience.current', 'Actual')}
-                    </span>
-                  )}
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* Stack */}
-      <section className="mt-24">
-        <Reveal>
-          <SectionLabel>{t('skills.title', 'Stack')}</SectionLabel>
-        </Reveal>
-        <div className="grid gap-6 sm:grid-cols-2">
-          {stack.map((group, i) => (
-            <Reveal key={group.label} delay={i * 0.04}>
-              <div>
-                <p className="mb-3 text-sm font-medium text-foreground">
-                  {group.label}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map(item => (
+                <div>
+                  <div className="flex flex-wrap items-baseline gap-x-2">
+                    <h3 className="text-sm font-medium text-foreground">
+                      {pick(job.position)}
+                    </h3>
                     <span
-                      key={item}
-                      className="rounded-md border border-border bg-card px-2.5 py-1 font-mono text-xs text-foreground/80"
+                      className="text-muted-foreground/60"
+                      aria-hidden="true"
                     >
-                      {item}
+                      ·
                     </span>
-                  ))}
+                    <span className="text-sm text-foreground/80">
+                      {job.company}
+                    </span>
+                    {job.active && (
+                      <span className="font-mono text-[11px] font-medium text-brand">
+                        ({t('experience.current', 'Actual')})
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {pick(job.description)}
+                  </p>
                 </div>
               </div>
             </Reveal>
@@ -208,26 +192,108 @@ const Page = () => {
         </div>
       </section>
 
-      {/* Contact */}
-      <section className="mt-24">
+      {/* Stack — slim 4-row hairline table */}
+      <section className="mt-16">
         <Reveal>
-          <SectionLabel>{t('contactMe.title', 'Contáctame')}</SectionLabel>
+          <SectionHeading title={t('sections.stack', 'Stack técnico')} />
         </Reveal>
-        <Reveal delay={0.05}>
-          <div className="rounded-xl border border-border bg-card p-8 text-center">
-            <p className="text-lg font-medium">
-              {t('contactMe.heading', '¿Tienes un proyecto interesante?')}
-            </p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              {t('contactMe.description', 'Hablemos. Respondo rápido.')}
-            </p>
+        <div className="flex flex-col">
+          {profile.stack.map((group, i) => (
+            <Reveal key={group.id} delay={i * 0.03}>
+              <div
+                className={cn(
+                  'grid grid-cols-1 gap-y-1 border-t border-border py-3.5 sm:grid-cols-[11rem_1fr] sm:gap-x-6',
+                  i === profile.stack.length - 1 && 'border-b'
+                )}
+              >
+                <h3 className="font-mono text-[11px] uppercase tracking-wider text-brand sm:pt-0.5">
+                  {pick(group.label)}
+                </h3>
+                <p className="text-sm text-foreground/85">
+                  {group.items.join(' · ')}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Certifications — single compact hairline row */}
+      {primaryCert && (
+        <section className="mt-14">
+          <Reveal>
+            <SectionHeading
+              title={t('sections.certifications', 'Certificaciones')}
+              href="/certificates"
+              linkLabel={t('certificates.viewAll', 'Ver certificados')}
+            />
+          </Reveal>
+          <Reveal delay={0.03}>
             <a
-              href="mailto:aalvaropc@gmail.com"
-              className="mt-6 inline-flex items-center gap-1.5 rounded-md bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
+              href={primaryCert.badgeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between gap-4 border-y border-border py-4 transition-colors hover:border-brand-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm"
             >
-              <Mail className="h-4 w-4" />
-              aalvaropc@gmail.com
+              <div className="flex items-center gap-3.5">
+                <Image
+                  src={primaryCert.image}
+                  alt={primaryCert.title}
+                  width={40}
+                  height={40}
+                  className="h-10 w-10 shrink-0 object-contain"
+                />
+                <div>
+                  <h3 className="text-sm font-medium text-foreground transition-colors group-hover:text-brand">
+                    {primaryCert.title}
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    {primaryCert.issuer}
+                  </p>
+                </div>
+              </div>
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-brand">
+                {t('certificates.viewBadge', 'Ver credencial')}
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
             </a>
+          </Reveal>
+        </section>
+      )}
+
+      {/* Contact — compact single-row closing band */}
+      <section className="mt-16 border-t border-border pt-10">
+        <Reveal>
+          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="text-lg font-medium tracking-tight text-foreground">
+                {t(
+                  'contactMe.heading',
+                  '¿Tienes un proyecto técnico o una oportunidad en mente?'
+                )}
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {t(
+                  'contactMe.description',
+                  'Hablemos sobre sistemas backend, arquitectura distribuida o ingeniería de IA. Suelo responder rápido.'
+                )}
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="inline-flex items-center justify-center gap-1.5 rounded-sm bg-brand px-4 py-2 text-sm font-medium text-brand-foreground transition-colors hover:bg-brand-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              >
+                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                {siteConfig.email}
+              </a>
+              <CopyEmailButton
+                email={siteConfig.email}
+                copyLabel={t('actions.copyEmail', 'Copiar correo')}
+                copiedLabel={t('actions.copied', 'Correo copiado')}
+                className="rounded-sm px-3.5 py-2"
+              />
+            </div>
           </div>
         </Reveal>
       </section>

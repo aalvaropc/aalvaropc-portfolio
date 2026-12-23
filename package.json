@@ -20,7 +20,7 @@
     "test:ci": "jest --ci --passWithNoTests",
     "analyze": "ANALYZE=true pnpm run build",
     "lighthouse": "lhci collect --upload.target=filesystem --upload.outputDir=./lighthouse-results",
-    "sitemap:generate": "next-sitemap",
+    "sitemap:generate": "node scripts/generate-sitemap.mjs",
     "bundle:analyze": "npx @next/bundle-analyzer",
     "perf:audit": "pnpm run build && pnpm run lighthouse",
     "seo:validate": "next-seo-validate",
