@@ -1,65 +1,48 @@
 import Layout from '../components/layouts/article'
-import Section from '../components/section'
+import Reveal from '../components/reveal'
 import { PostGridItem } from '../components/grid-items'
-import thumbEdaWlp from '../public/images/posts/wlp/EdaWlp.png'
-import thumbEstGrupo from '../public/images/posts/estadistica/portada-diapo.png'
 import { useI18n } from '../lib/i18nContext'
 
-const Posts = () => {
-  const { getPosts, locale } = useI18n()
-  const postsData = getPosts()
+const fallbackThumbnails = {
+  GrupoEstadistica: '/images/posts/estadistica/portada-diapo.png',
+  ArqBasadaEventos: '/images/posts/wlp/EdaWlp.png'
+}
 
-  // Mapping de thumbnails para cada post
-  const thumbnailMap = {
-    GrupoEstadistica: thumbEstGrupo,
-    ArqBasadaEventos: thumbEdaWlp
-  }
+const Posts = () => {
+  const { getPosts, locale, t } = useI18n()
+  const postsData = getPosts()
+  const articles = postsData?.articles || []
 
   return (
-    <Layout title="Publicaciones">
-      <h1 className="mb-6 text-2xl font-semibold tracking-tight">
-        {postsData?.title || 'Publicaciones'}
-      </h1>
-
-      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-          {postsData?.articles?.map((article, index) => (
-            <Section key={article.id} delay={0.1 + index * 0.1}>
-              <PostGridItem
-                id={article.id}
-                title={article.title}
-                thumbnail={thumbnailMap[article.id] || article.thumbnail}
-                date={article.date}
-                readTime={article.readTime}
-                locale={locale}
-              >
-                {article.description}
-              </PostGridItem>
-            </Section>
-          )) || (
-            // Fallback en caso de que no haya datos
-            <>
-              <Section>
-                <PostGridItem
-                  id="GrupoEstadistica"
-                  title="Grupo Estudio: Estadística práctica para ciencia de datos con R y Python"
-                  thumbnail={thumbEstGrupo}
-                  _hover={{ cursor: 'pointer' }}
-                >
-                  Participación en el grupo de estudio
-                </PostGridItem>
-              </Section>
-              <Section>
-                <PostGridItem
-                  id="ArqBasadaEventos"
-                  title="Arquitectura Basada en Eventos con AWS"
-                  thumbnail={thumbEdaWlp}
-                  _hover={{ cursor: 'pointer' }}
-                >
-                  Charla brindada para el Weekend Lernning Path
-                </PostGridItem>
-              </Section>
-            </>
+    <Layout title={postsData?.title || 'Publicaciones'}>
+      <div className="mb-8 border-b border-border pb-5">
+        <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">
+          {postsData?.title || 'Publicaciones'}
+        </h1>
+        <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
+          {t(
+            'posts.subtitle',
+            'Charlas técnicas, grupos de estudio y notas de ingeniería.'
           )}
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {articles.map((article, index) => (
+          <Reveal key={article.id} delay={index * 0.06} className="flex">
+            <PostGridItem
+              id={article.id}
+              title={article.title}
+              thumbnail={article.thumbnail || fallbackThumbnails[article.id]}
+              date={article.date}
+              readTime={article.readTime}
+              tags={article.tags}
+              locale={locale}
+            >
+              {article.description}
+            </PostGridItem>
+          </Reveal>
+        ))}
       </div>
     </Layout>
   )

@@ -1,49 +1,132 @@
-import Section from '../components/section'
-import { WorkGridItem } from '../components/grid-items'
-import ProjectsComingSoon from '../components/projects-coming-soon'
-import thumbUpkeep from '../public/images/works/upkeep/upkeep_dashboard.png'
-import thumbLogiops from '../public/images/works/logiops/logiops_home.png'
-import thumbPusaq from '../public/images/works/pusaq/pusaq_thumb.png'
-import thumbLynix from '../public/images/works/lynix/lynix_run.png'
-import thumbOnesqlx from '../public/images/works/onesqlx/onesqlx_editor.png'
+import { useMemo, useState } from 'react'
 import Layout from '../components/layouts/article'
+import Reveal from '../components/reveal'
+import ProjectsComingSoon from '../components/projects-coming-soon'
+import { ProjectCard } from '../components/project-card'
 import { useI18n } from '../lib/i18nContext'
 import { isProjectVisible } from '../lib/works-visibility'
-
-const thumbnailMap = {
-  upkeep: thumbUpkeep,
-  'logiops-ai': thumbLogiops,
-  pusaq: thumbPusaq,
-  lynix: thumbLynix,
-  onesqlx: thumbOnesqlx
-}
+import { cn } from '@/lib/utils'
 
 const Works = () => {
-  const { getWorks } = useI18n()
+  const { getWorks, locale, t, tInterpolate } = useI18n()
   const worksData = getWorks()
+  const [selectedCategory, setSelectedCategory] = useState('all')
 
-  const visibleProjects = (worksData?.projects || []).filter(project =>
-    isProjectVisible(project.id)
+  const visibleProjects = useMemo(
+    () =>
+      (worksData?.projects || []).filter(project =>
+        isProjectVisible(project.id)
+      ),
+    [worksData]
   )
 
-  return (
-    <Layout title="Proyectos">
-      <h1 className="mb-6 text-2xl font-semibold tracking-tight">
-        {worksData?.title || 'Proyectos'}
-      </h1>
+  const categories = useMemo(() => {
+    const map = new Map()
+    visibleProjects.forEach(project => {
+      const key = project.categoryKey || project.category
+      const label =
+        typeof project.category === 'object'
+          ? project.category[locale] || project.category.es
+          : project.category
+      if (key && label && !map.has(key)) {
+        map.set(key, label)
+      }
+    })
+    return Array.from(map.entries()).map(([key, label]) => ({ key, label }))
+  }, [visibleProjects, locale])
 
-      {visibleProjects.length > 0 ? (
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-          {visibleProjects.map((project, index) => (
-            <Section key={project.id} delay={0.1 + index * 0.1}>
-              <WorkGridItem
-                id={project.id}
-                title={project.title}
-                thumbnail={thumbnailMap[project.id] || project.thumbnail}
-              >
-                {project.description}
-              </WorkGridItem>
-            </Section>
+  const filteredProjects = useMemo(() => {
+    if (selectedCategory === 'all') return visibleProjects
+    return visibleProjects.filter(
+      project => (project.categoryKey || project.category) === selectedCategory
+    )
+  }, [visibleProjects, selectedCategory])
+
+  const countText =
+    filteredProjects.length === 1
+      ? t('works.countSingular', '1 proyecto')
+      : tInterpolate
+        ? tInterpolate(
+            'works.countLabel',
+            { count: filteredProjects.length },
+            `${filteredProjects.length} proyectos`
+          )
+        : `${filteredProjects.length} proyectos`
+
+  return (
+    <Layout title={worksData?.title || 'Proyectos'}>
+      <div className="mb-8 border-b border-border pb-5">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">
+              {worksData?.title || 'Proyectos'}
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
+              {t(
+                'works.subtitle',
+                'Sistemas backend, agentes de IA verificables, gateways y herramientas open source que he construido recientemente.'
+              )}
+            </p>
+          </div>
+          {visibleProjects.length > 0 && (
+            <span className="font-mono text-xs tabular-nums text-muted-foreground">
+              {countText}
+            </span>
+          )}
+        </div>
+
+        {categories.length > 1 && (
+          <div
+            role="group"
+            aria-label={t('works.allCategories', 'Filtrar por categoría')}
+            className="mt-7 flex flex-wrap gap-x-6 gap-y-2"
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedCategory('all')}
+              aria-pressed={selectedCategory === 'all'}
+              className={cn(
+                'border-b-2 pb-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
+                selectedCategory === 'all'
+                  ? 'border-brand text-foreground'
+                  : 'border-transparent text-muted-foreground hover:text-foreground'
+              )}
+            >
+              {t('works.allCategories', 'Todos')}
+            </button>
+            {categories.map(category => {
+              const active = selectedCategory === category.key
+              return (
+                <button
+                  key={category.key}
+                  type="button"
+                  onClick={() => setSelectedCategory(category.key)}
+                  aria-pressed={active}
+                  className={cn(
+                    'border-b-2 pb-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
+                    active
+                      ? 'border-brand text-foreground'
+                      : 'border-transparent text-muted-foreground hover:text-foreground'
+                  )}
+                >
+                  {category.label}
+                </button>
+              )
+            })}
+          </div>
+        )}
+      </div>
+
+      {filteredProjects.length > 0 ? (
+        <div className="grid grid-cols-1 gap-x-7 gap-y-10 md:grid-cols-2">
+          {filteredProjects.map((project, index) => (
+            <Reveal key={project.id} delay={index * 0.04} className="flex">
+              <ProjectCard
+                project={project}
+                locale={locale}
+                className="w-full"
+              />
+            </Reveal>
           ))}
         </div>
       ) : (

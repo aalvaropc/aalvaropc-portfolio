@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="mcp-apps-web-host dual-origin sandbox architecture">
+  <rect width="960" height="600" fill="#090e1a" />
+  <g opacity="0.14" stroke="#3b82f6" stroke-width="1">
+    <path d="M0 120 H960 M0 240 H960 M0 360 H960 M0 480 H960" />
+    <path d="M160 0 V600 M320 0 V600 M480 0 V600 M640 0 V600 M800 0 V600" />
+  </g>
+
+  <text x="64" y="76" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2" fill="#60a5fa">MCP APPS 2026-01-26 · ZERO DEPENDENCIES</text>
+  <text x="64" y="114" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="600" fill="#f1f5f9">Dual-Origin Sandbox Architecture</text>
+
+  <!-- Origin A -->
+  <rect x="64" y="176" width="256" height="270" rx="4" fill="#0e1628" stroke="#2563eb" stroke-width="1.5" />
+  <text x="88" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5" fill="#60a5fa">ORIGIN A · HOST PAGE</text>
+  <text x="88" y="242" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="600" fill="#f8fafc">src/host.js</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#94a3b8">
+    <text x="88" y="282">• createMcpAppHost()</text>
+    <text x="88" y="310">• tools/list &amp; read</text>
+    <text x="88" y="338">• uriPrefix allowlist</text>
+    <text x="88" y="366">• hostContext sync</text>
+    <text x="88" y="394">• ui/message router</text>
+    <text x="88" y="422">• teardown lifecycle</text>
+  </g>
+
+  <!-- Arrow A <-> B -->
+  <line x1="320" y1="292" x2="394" y2="292" stroke="#60a5fa" stroke-width="1.5" />
+  <polygon points="394,292 384,286 384,298" fill="#60a5fa" />
+  <line x1="394" y1="332" x2="320" y2="332" stroke="#60a5fa" stroke-width="1.5" />
+  <polygon points="320,332 330,326 330,338" fill="#60a5fa" />
+  <text x="357" y="278" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#93c5fd">postMessage</text>
+  <text x="357" y="358" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#64748b">handshake</text>
+
+  <!-- Origin B -->
+  <rect x="394" y="176" width="236" height="270" rx="4" fill="#0e1628" stroke="#334155" stroke-width="1.5" />
+  <text x="418" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5" fill="#93c5fd">ORIGIN B · SANDBOX</text>
+  <text x="418" y="242" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="600" fill="#f8fafc">sandbox.html</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#94a3b8">
+    <text x="418" y="282">• Separate origin</text>
+    <text x="418" y="310">• Isolated iframe</text>
+    <text x="418" y="338">• Ready timeout</text>
+    <text x="418" y="366">• MIME check:</text>
+    <text x="418" y="390" fill="#cbd5e1" font-size="10">text/html;profile=mcp-app</text>
+  </g>
+
+  <!-- Arrow B -> View -->
+  <line x1="630" y1="312" x2="684" y2="312" stroke="#60a5fa" stroke-width="1.5" />
+  <polygon points="684,312 674,306 674,318" fill="#60a5fa" />
+
+  <!-- UI View -->
+  <rect x="684" y="206" width="212" height="210" rx="4" fill="#13223d" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="708" y="240" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5" fill="#60a5fa">TOOL UI VIEW</text>
+  <text x="708" y="272" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600" fill="#f8fafc">ui://my-server/</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#cbd5e1">
+    <text x="708" y="312">No host origin</text>
+    <text x="708" y="338">Receives tool</text>
+    <text x="708" y="362">input &amp; result</text>
+    <text x="708" y="388" fill="#60a5fa">clean teardown</text>
+  </g>
+
+  <!-- Bottom note -->
+  <line x1="64" y1="496" x2="896" y2="496" stroke="#1e2d4a" stroke-width="1" />
+  <text x="64" y="530" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#64748b">Extracted from LogiOps AI  ·  ES Module + Static HTML  ·  TypeScript declarations included</text>
+</svg>

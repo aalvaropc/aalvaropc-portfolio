@@ -1,26 +1,32 @@
 /**
- * Integration-ish smoke test: the home page renders its main sections together.
+ * Integration-ish smoke test: the home page renders all main sections together.
  */
 import { render, screen } from '@testing-library/react'
 import React from 'react'
 import Home from '../../pages/index'
 
 describe('Home page integration', () => {
-  it('renders hero, experience and stack content together', () => {
+  it('renders hero, featured projects, experience, stack and certification together', () => {
     render(<Home />)
     expect(
-      screen.getByRole('heading', { name: /alvaro peña/i })
+      screen.getByRole('heading', { level: 1, name: /alvaro peña/i })
     ).toBeInTheDocument()
-    expect(screen.getByText('Software Engineer')).toBeInTheDocument()
+    expect(screen.getByText(/Software Engineer/i)).toBeInTheDocument()
+    expect(screen.getByText('Usage Desk')).toBeInTheDocument()
     expect(screen.getByText('Shinkansen')).toBeInTheDocument()
-    expect(screen.getByText('AWS')).toBeInTheDocument()
+    expect(screen.getByText(/Docker · Terraform · GCP · AWS/)).toBeInTheDocument()
+    expect(screen.getByText('Associate Cloud Engineer')).toBeInTheDocument()
   })
 
-  it('exposes contact as the primary conversion path', () => {
+  it('exposes both projects and contact conversion paths', () => {
     render(<Home />)
-    const mailto = screen
-      .getAllByRole('link')
-      .find(l => (l.getAttribute('href') || '').startsWith('mailto:'))
-    expect(mailto).toBeTruthy()
+    const links = screen.getAllByRole('link')
+    expect(links.some(l => l.getAttribute('href') === '/works')).toBe(true)
+    expect(
+      links.some(l => (l.getAttribute('href') || '').startsWith('mailto:'))
+    ).toBe(true)
+    expect(
+      screen.getByText(/Claude · Codex · Antigravity/)
+    ).toBeInTheDocument()
   })
 })

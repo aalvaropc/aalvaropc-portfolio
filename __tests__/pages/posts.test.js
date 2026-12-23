@@ -3,6 +3,7 @@ import React from 'react'
 
 jest.mock('../../lib/i18nContext', () => ({
   useI18n: () => ({
+    locale: 'es',
     t: (key, fallback) => fallback || key,
     getPosts: () => ({
       title: 'Publicaciones',
@@ -10,12 +11,20 @@ jest.mock('../../lib/i18nContext', () => ({
         {
           id: 'GrupoEstadistica',
           title: 'Grupo de Estadística',
-          description: 'Study group'
+          description: 'Study group',
+          thumbnail: '/images/posts/estadistica/portada-diapo.png',
+          date: '2023-11-20',
+          readTime: '15 min',
+          tags: ['Python']
         },
         {
           id: 'ArqBasadaEventos',
           title: 'Arquitectura Basada en Eventos',
-          description: 'Event-driven talk'
+          description: 'Event-driven talk',
+          thumbnail: '/images/posts/wlp/EdaWlp.png',
+          date: '2024-01-15',
+          readTime: '12 min',
+          tags: ['AWS']
         }
       ]
     })

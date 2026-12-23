@@ -1,11 +1,11 @@
 {
-  "name": "Alvaro Peña - Backend Developer Portfolio",
+  "name": "Alvaro Peña — Software Engineer",
   "short_name": "Alvaro Peña",
-  "description": "Backend-focused Full Stack Developer especializado en Go, Python, Java y arquitecturas escalables",
+  "description": "Software Engineer — sistemas backend confiables, gateways de modelos y agentes de IA verificables",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#1177e7",
+  "background_color": "#0a101d",
+  "theme_color": "#1d63ed",
   "orientation": "portrait-primary",
   "lang": "es",
   "icons": [

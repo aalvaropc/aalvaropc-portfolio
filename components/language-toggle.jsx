@@ -1,9 +1,9 @@
 import { useI18n } from '../lib/i18nContext'
 import { cn } from '@/lib/utils'
 
-// Minimal ES/EN segmented toggle — matches the clean/dev aesthetic.
+// Minimalist typographic ES / EN switcher — no boxes or filled pills.
 export default function LanguageToggle({ className }) {
-  const { locale, changeLocale, supportedLocales } = useI18n()
+  const { locale, changeLocale, supportedLocales, t } = useI18n()
 
   const langs = [
     { code: 'es', label: 'ES' },
@@ -14,30 +14,36 @@ export default function LanguageToggle({ className }) {
 
   return (
     <div
-      className={cn(
-        'inline-flex items-center rounded-md border border-border p-0.5 text-xs font-medium',
-        className
-      )}
+      className={cn('inline-flex items-center gap-1.5 text-xs', className)}
       role="group"
-      aria-label="Cambiar idioma"
+      aria-label={t('languages.selector', 'Cambiar idioma')}
     >
-      {langs.map(lang => {
+      {langs.map((lang, index) => {
         const active = locale === lang.code
         return (
-          <button
-            key={lang.code}
-            type="button"
-            onClick={() => changeLocale(lang.code)}
-            aria-pressed={active}
-            className={cn(
-              'rounded px-2 py-1 font-mono tracking-wide transition-colors',
-              active
-                ? 'bg-foreground text-background'
-                : 'text-muted-foreground hover:text-foreground'
+          <span key={lang.code} className="inline-flex items-center gap-1.5">
+            {index > 0 && (
+              <span
+                aria-hidden="true"
+                className="font-mono text-muted-foreground/40"
+              >
+                /
+              </span>
             )}
-          >
-            {lang.label}
-          </button>
+            <button
+              type="button"
+              onClick={() => changeLocale(lang.code)}
+              aria-pressed={active}
+              className={cn(
+                'border-b pb-0.5 font-mono tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm',
+                active
+                  ? 'border-brand font-medium text-foreground'
+                  : 'border-transparent text-muted-foreground hover:text-foreground'
+              )}
+            >
+              {lang.label}
+            </button>
+          </span>
         )
       })}
     </div>

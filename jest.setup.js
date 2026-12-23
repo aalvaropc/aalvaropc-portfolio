@@ -24,6 +24,10 @@ global.IntersectionObserver = class {
   }
 }
 
+if (typeof HTMLCanvasElement !== 'undefined') {
+  HTMLCanvasElement.prototype.getContext = jest.fn(() => null)
+}
+
 // --- Next.js primitives ------------------------------------------------------
 jest.mock('next/link', () => {
   const React = require('react')
@@ -35,7 +39,8 @@ jest.mock('next/link', () => {
 
 jest.mock('next/head', () => {
   const React = require('react')
-  const MockHead = ({ children }) => React.createElement(React.Fragment, null, children)
+  const MockHead = ({ children }) =>
+    React.createElement(React.Fragment, null, children)
   MockHead.displayName = 'MockNextHead'
   return { __esModule: true, default: MockHead }
 })
@@ -101,7 +106,8 @@ jest.mock('framer-motion', () => {
     'main',
     'h1',
     'h2',
-    'h3'
+    'h3',
+    'figure'
   ].forEach(t => {
     motion[t] = make(t)
   })
@@ -124,6 +130,19 @@ jest.mock('next-themes', () => ({
 jest.mock('./lib/i18nContext', () => ({
   useI18n: () => ({
     t: (key, fallback) => fallback || key,
+    tInterpolate: (key, vars = {}, fallback = '') => {
+      let text = String(fallback || key)
+      Object.entries(vars).forEach(([k, v]) => {
+        text = text.replaceAll(`{${k}}`, v).replaceAll(`{{${k}}}`, v)
+      })
+      return text
+    },
+    pick: value => {
+      if (value && typeof value === 'object' && !Array.isArray(value)) {
+        return value.es || value.en || ''
+      }
+      return value ?? ''
+    },
     locale: 'es',
     changeLocale: jest.fn(),
     supportedLocales: ['es', 'en'],

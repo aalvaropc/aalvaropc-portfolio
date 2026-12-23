@@ -1,34 +1,22 @@
 import Head from 'next/head'
-import { Loader2 } from 'lucide-react'
 import SiteNavbar from '../site-navbar'
 import SiteFooter from '../site-footer'
-import { useI18n } from '../../lib/i18nContext'
 
 export default function Shell({ children, router }) {
-  const { isLoading } = useI18n()
-
-  if (isLoading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-background">
-        <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
-      </div>
-    )
-  }
-
   return (
-    <div className="relative min-h-screen bg-background">
+    <div className="relative min-h-screen overflow-x-clip bg-background">
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Alvaro Peña — Software Engineer</title>
         <meta
           name="description"
-          content="Software Engineer especializado en backend con Go, Python y Elixir. Construyo servicios que escalan y sistemas distribuidos."
+          content="Software Engineer. Construyo sistemas backend confiables, gateways de modelos y agentes de IA verificables."
         />
       </Head>
 
       <SiteNavbar path={router?.asPath} />
 
-      <main className="mx-auto max-w-2xl px-4 pb-16 pt-24 sm:px-6">
+      <main className="mx-auto max-w-4xl px-5 pb-16 pt-20 sm:px-6 print:max-w-none print:p-0">
         {children}
         <SiteFooter />
       </main>
